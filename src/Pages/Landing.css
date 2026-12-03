@@ -1,0 +1,40 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+.Parent-Box{
+    position:relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display:flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-direction: column;
+    padding-bottom: 16rem;
+    isolation:isolate ;
+}
+
+.Parent-Box::before {
+    content:" ";
+    background-image:url(../assets/Landing.jpg);
+    background-size: cover;
+    background-position: center;
+    inset:0;
+    z-index: -1;
+    position: absolute;
+}
+
+.Parent-Box button{
+    width: 270px;
+    height:70px;
+    border-radius: 20px;
+    color:white;
+    border:solid 1px white;
+    background-color: rgb(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px);
+    font-size: 20px;
+}

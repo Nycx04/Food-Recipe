@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Young+Serif&display=swap');
+
 *, *::before, *::after {
     box-sizing: border-box;
 }
@@ -6,35 +8,80 @@ body {
     margin: 0;
 }
 
-.Parent-Box{
-    position:relative;
+.landing {
+    position: relative;
+    isolation: isolate;
     min-height: 100vh;
     min-height: 100dvh;
-    display:flex;
-    justify-content: flex-end;
-    align-items: center;
-    flex-direction: column;
-    padding-bottom: 16rem;
-    isolation:isolate ;
+    display: flex;
+    align-items: flex-end;
+    padding: clamp(1.5rem, 7vw, 6rem);
+    color: #fff;
+    font-family: 'Figtree', system-ui, sans-serif;
 }
 
-.Parent-Box::before {
-    content:" ";
-    background-image:url(../assets/Landing.jpg);
-    background-size: cover;
-    background-position: center;
-    inset:0;
-    z-index: -1;
+/* background photo */
+.landing::before,
+.landing::after {
+    content: '';
     position: absolute;
+    inset: 0;
 }
 
-.Parent-Box button{
-    width: 270px;
-    height:70px;
-    border-radius: 20px;
-    color:white;
-    border:solid 1px white;
-    background-color: rgb(0, 0, 0, 0.1);
-    backdrop-filter: blur(5px);
-    font-size: 20px;
+.landing::before {
+    background: url(../assets/Landing.jpg) center / cover no-repeat;
+    z-index: -2;
+}
+
+
+.landing::after {
+    background: linear-gradient(to top, rgb(20 12 8 / 0.88), rgb(20 12 8 / 0.5) 45%, rgb(20 12 8 / 0.1));
+    z-index: -1;
+}
+
+.landing-content {
+    max-width: 40rem;
+}
+
+.landing h1 {
+    margin: 0 0 1rem;
+    font-family: 'Young Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(3rem, 9vw, 6rem);
+    line-height: 1;
+    text-wrap: balance;
+}
+
+.landing p {
+    max-width: 28rem;
+    margin: 0 0 2rem;
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    line-height: 1.5;
+}
+
+.landing button {
+    min-height: 3.5rem;
+    padding: 0 2.25rem;
+    border: 0;
+    border-radius: 999px;
+    background: #ffc94a;
+    color: #24160c;
+    font: 600 1.125rem 'Figtree', system-ui, sans-serif;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.landing button:hover {
+    background: #ffda7d;
+}
+
+.landing button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+    .landing button {
+        width: 100%;
+    }
 }

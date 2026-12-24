@@ -1,4 +1,5 @@
 import {useState} from 'react';
+import './Search.css'
 
 function Search () {
   const [search, setsearch] = useState("");
@@ -17,8 +18,8 @@ function Search () {
     return(
     <>
         <form onSubmit={func}>
-          <input value={search} onChange={(typing) => setsearch(typing.target.value)}></input>
-        <button type="Submit">Search</button>
+          <input className='SearchBar' value={search} onChange={(typing) => setsearch(typing.target.value)}></input>
+        <button className='Searchbtn' type="Submit">Search</button>
       </form>
       {arr.map((recipe) => (
           <div key={recipe.idMeal}>

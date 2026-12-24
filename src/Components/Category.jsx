@@ -1,4 +1,5 @@
 import {useState, useEffect} from 'react'
+import './Category.css'
 
 function Category () {
   const [categories, setcategories] = useState([]); //takes the categories arr
@@ -27,9 +28,9 @@ function Category () {
   
     return(
         <>
-          <div>
-      <select value={category} onChange={HandleCategory}>
-        <option value="" > Select a Category</option>
+          <div className='Dropdown'>
+      <select  value={category} onChange={HandleCategory}>
+        <option value="" > Categories</option>
         {categories.map((cat) => (
           <option key={cat.strCategory} value={cat.strCategory}>
           {cat.strCategory}
@@ -37,10 +38,15 @@ function Category () {
         ))}
       </select>
     </div>
-
+    
+    <div className='results'>
     {catMeals.map((meal) => (
-      <div key={meal.idMeal}>{meal.strMeal}</div>
+      <div key={meal.idMeal}>
+        <img src={meal.strMealThumb} alt={meal.strMeal}/>
+        <p>{meal.strMeal}</p>
+        </div>
     ))}
+      </div>
         </>
     )
 }

@@ -1,4 +1,5 @@
 import './App.css'
+import Home from './Pages/Home.jsx';
 // import Ingridient from './Components/Ingridient.jsx';
 // import Random from "./Components/Random.jsx";
 // import Search from "./Components/Search.jsx";
@@ -13,6 +14,7 @@ function App() {
     <>
       <Routes>
         <Route path='/' element={<Landing/>}/>
+        <Route path='/home' element={<Home/>}/>
       </Routes>
     </>
   )

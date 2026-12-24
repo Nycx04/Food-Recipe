@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Young+Serif&display=swap');
+
+.home {
+    
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: clamp(1.25rem, 5vw, 4rem);
+    background: whitesmoke;
+    color: black;
+    font-family: 'Figtree', system-ui, sans-serif;
+}
+
+.home-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.home h1, .home h2 {
+    font-family: 'Young Serif', Georgia, serif;
+    font-weight: 400;
+    color:black;
+}
+
+.home h1 {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+}
+
+.SearchBar {
+border-radius: 10px;
+height: 600px;
+}
+
+.Dropdown {
+    display: flex;
+    flex-direction: column;
+}
+

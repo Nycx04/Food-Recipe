@@ -1,36 +1,29 @@
 import {useState} from 'react';
 import './Search.css'
 
-function Search () {
+// ---------- CHANGED: accept onResults ----------
+function Search ({ onResults }) {
+// -----------------------------------------------
   const [search, setsearch] = useState("");
-  const [arr, setarr] = useState([]);
-  const [hassearched, sethassearched] = useState(false);
+  // ---------- REMOVED: arr and hassearched states ----------
 
-    function func(e) {
+  function func(e) {
     e.preventDefault();
-    sethassearched(true);
 
     fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(search)}`)
     .then((res) => res.json())
-    .then((json) => setarr(json.meals || []))
+    // ---------- CHANGED: send results to Home ----------
+    .then((json) => onResults(json.meals || []))
+    // ---------------------------------------------------
   }
 
-    return(
-    <>
-        <form onSubmit={func}>
-          <input className='SearchBar' value={search} onChange={(typing) => setsearch(typing.target.value)}></input>
-        <button className='Searchbtn' type="Submit">Search</button>
-      </form>
-      {arr.map((recipe) => (
-          <div key={recipe.idMeal}>
-        {recipe.strMeal}
-        </div>
-      ))}
-
-      {hassearched && arr.length === 0 && <h2>No results ;v</h2>}
-    </>
-    )
+  // ---------- REMOVED: results list and "No results" (Home shows them) ----------
+  return(
+    <form onSubmit={func}>
+      <input className='SearchBar' value={search} onChange={(typing) => setsearch(typing.target.value)}></input>
+      <button className='Searchbtn' type="submit">Search</button>
+    </form>
+  )
 }
-
 
 export default Search

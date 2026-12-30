@@ -1,0 +1,17 @@
+.Random {
+    flex:1;
+    min-width: 0;
+}
+
+.Random button {
+    width: 100%;
+    box-sizing: border-box;
+    outline:none;
+    height: 48px;
+    border-radius: 30px;
+    padding:15px;
+    font-size: 15px;
+    border:none;
+    background-color: orange;
+    color:black;
+}

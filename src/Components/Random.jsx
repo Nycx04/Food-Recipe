@@ -1,26 +1,26 @@
-import { useState } from 'react';
+import './Random.css'
+// ---------- REMOVED: useState import and random state ----------
 
-function Random() {
-    
-    const [random, setrandom] = useState([]);
+// ---------- CHANGED: accept onResults ----------
+function Random({ onResults }) {
+// -----------------------------------------------
 
-    function RandomFunc (e) {
-   e.preventDefault();
+  function RandomFunc (e) {
+    e.preventDefault();
 
-   fetch(`https://www.themealdb.com/api/json/v1/1/random.php`)
-   .then((res) => res.json())
-   .then((obj) => setrandom(obj.meals[0]))
+    fetch(`https://www.themealdb.com/api/json/v1/1/random.php`)
+    .then((res) => res.json())
+    // ---------- CHANGED: send the meal to Home ----------
+    .then((obj) => onResults(obj.meals || []))
+    // ----------------------------------------------------
   }
 
-    return(
-    <>
-      <div>
-      <h2>Generate a random food recipe</h2>
-      <button onClick={RandomFunc}>Generate</button>
-      <h2>{random.strMeal}</h2>
+  // ---------- REMOVED: h2 with the meal name ----------
+  return(
+    <div className='Random'>
+      <button type="button" onClick={RandomFunc}>Generate</button>
     </div>
-    </>
-    )
+  )
 }
 
 export default Random

@@ -1,14 +1,13 @@
 .Dropdown {
     flex:1;
     min-width: 0;
-    margin-bottom: 10px ;
 }
 
 .Dropdown select {
     width: 100%;
     box-sizing: border-box;
     outline:none;
-    height: 50px;
+    height: 48px;
     border-radius: 30px;
     padding:15px;
     font-size: 15px;
@@ -17,7 +16,7 @@
 .results {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap:12px;
+    gap:10px;
 }
 
 .results img {

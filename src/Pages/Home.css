@@ -8,6 +8,7 @@
     background: whitesmoke;
     color: black;
     font-family: 'Figtree', system-ui, sans-serif;
+    box-sizing: border-box;
 }
 
 .home-header {
@@ -37,6 +38,22 @@ height: 600px;
 
 .Dropdown {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 2px;
 }
 
+.Dropdown select {
+    flex:1;
+    min-width: 0;
+}
+
+.Dropdown button {
+    flex:1;
+    flex-shrink: 0;
+    width: auto;
+    height: 48px;
+    margin: 0;
+    padding: 0 20px;
+}

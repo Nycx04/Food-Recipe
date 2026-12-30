@@ -1,0 +1,11 @@
+.meal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap:12px;
+    margin: 5px;
+}
+
+.meal-grid img {
+    width: 100%;
+    border-radius: 12px;
+}
